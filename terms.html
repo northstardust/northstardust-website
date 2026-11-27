@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<!--
+  North Stardust — terms.html
+
+  A separate page on the publishing.html pattern: same background system,
+  Header and Footer treatment, with a long-form reading column instead of a
+  centred title. It is NOT a Home state.
+
+  The Terms of Use of the Tiles app (app.northstardust.studio). No analytics on
+  this page.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>North Stardust — Terms of Use</title>
+  <meta name="description" content="The terms for using Tiles, the business planning app by North Stardust.">
+  <link rel="canonical" href="https://northstardust.studio/terms">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="author" content="Athanasios Zagkliveris">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="North Stardust">
+  <meta property="og:url" content="https://northstardust.studio/terms">
+  <meta property="og:title" content="North Stardust — Terms of Use">
+  <meta property="og:description" content="The terms for using Tiles, the business planning app by North Stardust.">
+  <meta property="og:image" content="https://northstardust.studio/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!--
+    Only the faces this page actually renders. The policy itself is set in
+    Inter throughout, so Cormorant - the display face everywhere else - is
+    never called for here. Preloading is a hint, not a dependency: a face left
+    out still loads if something later asks for it.
+  -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/spectral-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-600.woff2" crossorigin>
+
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="main.js" defer></script>
+</head>
+
+<body class="publishing-body legal-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="page-bg" aria-hidden="true">
+    <div class="page-bg__stars"></div>
+    <div class="page-bg__fade"></div>
+    <div class="page-bg__glow"></div>
+  </div>
+
+  <header class="site-header" data-site-header>
+
+    <!--
+      A live copy of the page background, clipped to the Header band and shifted
+      up by exactly the amount the real one has scrolled. Because it is the same
+      markup on the same animation timeline, it shows precisely what sits behind
+      the Header at any scroll position - stars at the top, the glow near the
+      bottom - so the band reads as background rather than as a slab laid on it.
+      main.js keeps the offset in step.
+    -->
+    <div class="site-header__bg" aria-hidden="true">
+      <div class="page-bg">
+        <div class="page-bg__stars"></div>
+        <div class="page-bg__fade"></div>
+        <div class="page-bg__glow"></div>
+      </div>
+    </div>
+
+    <div class="site-header__inner">
+      <a
+        class="site-header__logo"
+        href="/#hero"
+        aria-label="North Stardust — Home"
+      >
+        <picture>
+          <source
+            srcset="assets/img/logo-single-line.svg"
+            media="(max-width: 767px)"
+            width="240"
+            height="60"
+          >
+          <img
+            src="assets/img/logo-double-line.svg"
+            width="240"
+            height="100"
+            alt="North Stardust"
+            decoding="async"
+          >
+        </picture>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Primary navigation">
+        <a href="/#studio">STUDIO</a>
+        <a href="/publishing">PUBLISHING</a>
+        <a href="/#founder">ABOUT</a>
+        <a class="contact-link" href="/#contact">CONTACT</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Open navigation"
+        data-menu-toggle
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <nav
+        id="mobile-navigation"
+        class="mobile-nav"
+        aria-label="Mobile navigation"
+        hidden
+      >
+        <a href="/#studio">STUDIO</a>
+        <a href="/publishing">PUBLISHING</a>
+        <a href="/#founder">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="legal-page" tabindex="-1">
+    <article class="legal">
+      <h1 class="legal__title">Terms of Use: Tiles</h1>
+      <p class="legal__stamp">Last updated 27 November 2026</p>
+
+      <p class="legal__lede">
+        These terms apply when you use Tiles, the business planning app at
+        app.northstardust.studio, in a browser, installed from a browser, or
+        installed from an app store. By ticking "I agree" when you first open
+        Tiles, you accept them.
+      </p>
+
+      <h2>Who we are</h2>
+      <p>
+        Tiles is made by North Stardust, an independent studio run by
+        Athanasios Zagkliveris in Greece. Contact:
+        <a href="mailto:northstardust.studio@gmail.com">northstardust.studio@gmail.com</a>.
+      </p>
+
+      <h2>Who may use Tiles</h2>
+      <p>
+        You may use Tiles if you are 18 or over, or the age of full legal
+        capacity where you live if that is higher, to plan your own business,
+        alone or with your team.
+      </p>
+
+      <h2>The Beta</h2>
+      <p>
+        During the Beta, Tiles is free. It may change, and features may be
+        added or removed. To download your business documents, you first answer
+        and send the Beta questionnaire. You give us permission to use your
+        answers and suggestions to improve Tiles. We never publish anything
+        that identifies you, and the
+        <a href="/privacy">Privacy Policy</a> describes how we handle them.
+      </p>
+
+      <h2>Your work is yours</h2>
+      <p>
+        Your answers and the documents Tiles writes from them belong to you.
+        They are saved on your own device, and we have no access to them. Keep
+        a copy with Export.
+      </p>
+
+      <h2>Our work is ours</h2>
+      <p>
+        Tiles, its code, design, questions, texts and logo are protected by
+        copyright and belong to North Stardust. You may not copy, change,
+        reverse engineer, resell or redistribute Tiles or any part of it,
+        except where the law allows it whatever these terms say.
+      </p>
+
+      <h2>Planning help, not professional advice</h2>
+      <p>
+        Tiles helps you think through and write down your plans. Its figures,
+        examples and texts are not legal, tax, financial or investment advice.
+        Check important decisions with a qualified adviser.
+      </p>
+
+      <h2>As it is</h2>
+      <p>
+        We work to keep Tiles accurate and available, and we provide it as it
+        is, without guarantees that it is free of errors or always available.
+      </p>
+
+      <h2>Liability</h2>
+      <p>
+        To the extent the law allows, North Stardust is not liable for indirect
+        losses, or for decisions made using the documents Tiles writes.
+        Nothing in these terms limits liability for death or personal injury
+        caused by negligence, for fraud, or for anything else the law does not
+        allow us to limit.
+      </p>
+
+      <h2>Ending</h2>
+      <p>
+        You may stop using Tiles at any time; your data stays on your device
+        until you remove it. We may end the Beta, and we will say so in the
+        app first.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Nothing in these terms takes away rights you have under the law of your
+        country that cannot be excluded.
+      </p>
+
+      <h2>Changes to these terms</h2>
+      <p>
+        We may update these terms. The date at the top shows the latest
+        version, and when something important changes, Tiles asks you to agree
+        again.
+      </p>
+
+      <h2>Law and courts</h2>
+      <p>
+        These terms are governed by Greek law, and the courts of Greece settle
+        disputes, although you may also bring a claim in the courts of the
+        country where you live. This does not affect the rights described under
+        Your rights.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer publishing-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__logo" aria-hidden="true">
+        <img
+          src="assets/img/logo-single-line.svg"
+          width="240"
+          height="60"
+          alt=""
+          decoding="async"
+        >
+      </div>
+
+      <a
+        class="site-footer__linkedin"
+        href="https://www.linkedin.com/company/northstardust"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LINKEDIN
+      </a>
+
+      <a class="site-footer__privacy" href="/privacy">Privacy Policy</a>
+
+      <p class="site-footer__legal" data-content="footer.copyright">© 2026 North Stardust Studio</p>
+    </div>
+  </footer>
+</body>
+</html>
