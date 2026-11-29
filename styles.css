@@ -1763,14 +1763,92 @@ a {
   padding: 48px var(--gutter);
 }
 
-.publishing-placeholder__title {
-  width: 100%;
-  max-width: 1100px;
+/*
+  The published works, one card each, in a column no wider than a comfortable
+  line of reading. The page title is the section label of Home.
+*/
+.publishing-list {
+  width: min(100%, 880px);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/*
+  A card the way app studios show an app: the icon on the left, then what it
+  is, its name, its promise, a few lines on what it does, where it runs, and
+  one way in. A hairline in the gold, the card radius of the Founder portrait.
+*/
+.product-card {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 32px;
+  padding: 40px;
+  border: 1px solid rgb(242 214 138 / 0.35);
+  border-radius: var(--radius-card);
+  background: rgb(15 23 42 / 0.55);
+}
+
+.product-card__icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.product-card__kind {
   color: var(--gold-light);
-  font: 400 var(--hero-title-size)/1.25 var(--font-brand);
-  letter-spacing: -0.01em;
-  text-align: center;
-  text-wrap: balance;
+  font: 500 var(--link-size)/1.2 var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.product-card__name {
+  color: var(--ivory);
+  font: 400 var(--major-size)/1.1 var(--font-brand);
+  letter-spacing: 0.08em;
+}
+
+.product-card__tagline {
+  color: var(--gold-light);
+  font: 400 var(--body-size)/1.4 var(--font-serif);
+}
+
+.product-card__text,
+.product-card__platforms {
+  color: var(--ivory);
+  font: 400 var(--body-size)/1.5 var(--font-serif);
+}
+
+.product-card__platforms {
+  color: var(--peach);
+  font-size: var(--link-size);
+}
+
+/* The button of the site, a touch taller here: the one action of the card. */
+.product-card__action {
+  height: 44px;
+  margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+  .product-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px 24px;
+  }
+
+  .product-card__icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+  }
 }
 
 /*

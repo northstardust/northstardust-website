@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>North Stardust — Publishing</title>
-  <meta name="description" content="North Stardust's published work. Coming soon.">
+  <meta name="description" content="North Stardust's published work: TILES, the app that turns a business idea into a clear plan.">
   <link rel="canonical" href="https://northstardust.studio/publishing">
   <meta name="theme-color" content="#0F172A">
   <meta name="author" content="Athanasios Zagkliveris">
@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="North Stardust">
   <meta property="og:url" content="https://northstardust.studio/publishing">
   <meta property="og:title" content="North Stardust — Publishing">
-  <meta property="og:description" content="North Stardust's published work. Coming soon.">
+  <meta property="og:description" content="North Stardust's published work: TILES, the app that turns a business idea into a clear plan.">
   <meta property="og:image" content="https://northstardust.studio/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -59,6 +59,15 @@
   </div>
 
   <header class="site-header" data-site-header>
+    <!-- The band under the Header, as on the Privacy page: the app card scrolls beneath it on smaller screens. -->
+    <div class="site-header__bg" aria-hidden="true">
+      <div class="page-bg">
+        <div class="page-bg__stars"></div>
+        <div class="page-bg__fade"></div>
+        <div class="page-bg__glow"></div>
+      </div>
+    </div>
+
     <div class="site-header__inner">
       <a
         class="site-header__logo"
@@ -117,9 +126,33 @@
   </header>
 
   <main id="main-content" class="publishing-page" tabindex="-1">
-    <h1 class="publishing-placeholder__title" data-content="publishing.message">
-      Coming soon...
-    </h1>
+    <!--
+      One card for each published work, the way app studios present their apps: the icon, the name, a
+      one-line promise, a few lines on what it does, where it runs, and one clear way in. Store badges
+      join the card once the app is live in a store.
+    -->
+    <div class="publishing-list">
+      <h1 class="section-label publishing-list__label">Publishing</h1>
+
+      <article class="product-card" aria-labelledby="tiles-name">
+        <img class="product-card__icon" src="assets/img/tiles-icon-192.png" width="96" height="96" alt="" decoding="async">
+        <div class="product-card__body">
+          <p class="product-card__kind">App · Free during the Beta</p>
+          <h2 id="tiles-name" class="product-card__name">TILES</h2>
+          <p class="product-card__tagline">Turn your business idea into a clear plan, one easy question at a time.</p>
+          <p class="product-card__text">
+            TILES takes you through the parts of starting a business in a clear, logical order. Its questions
+            give you options to choose from, filtered and tailored to your business and your country, and
+            your answers become a business plan, a business model canvas and a financial forecast.
+          </p>
+          <p class="product-card__platforms">
+            Runs in your browser on phone, tablet and computer, and installs from it to work like an app,
+            even offline. Coming to Google Play and the Microsoft Store.
+          </p>
+          <a class="btn product-card__action" href="https://app.northstardust.studio">Open TILES</a>
+        </div>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer publishing-footer">
