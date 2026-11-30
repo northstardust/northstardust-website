@@ -2267,16 +2267,6 @@ a {
   font: 400 32px/1.1 var(--font-brand);
 }
 
-.guide__promises {
-  display: grid;
-  gap: 8px;
-}
-
-.guide__promises li::before {
-  content: "\2726\00a0\00a0";
-  color: var(--gold-light);
-}
-
 .guide__faq {
   display: grid;
   gap: 8px;
@@ -2288,24 +2278,6 @@ a {
 
 .guide__faq dd + dt {
   margin-top: 16px;
-}
-
-.guide__facts-list {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 32px;
-}
-
-.guide__facts-list dt {
-  color: var(--peach);
-  font: 500 14px/1.3 var(--font-sans);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.guide__facts-list dd {
-  font-size: 18px;
 }
 
 @media (max-width: 1023px) {
@@ -2342,8 +2314,7 @@ a {
   }
 
   .guide__outcomes,
-  .guide__contents,
-  .guide__facts-list {
+  .guide__contents {
     grid-template-columns: 1fr;
   }
 
