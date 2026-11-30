@@ -160,10 +160,12 @@
     <!--
       Order: what it is, with every way to get it in one place; what the
       reader gains; pages from the sample; contents. Each fact appears once.
-      From 1200px each section is one screen and the page snaps between them,
-      as the Home page does between its states.
+      From 1200px the sections are grouped into three screens and the page
+      snaps between them, as the Home page does between its states: the guide
+      with what you will learn; the pages; the contents with the footer.
     -->
 
+    <div class="guide__screen">
     <!-- 1. Opening: format, price and the stores together -->
     <section class="guide__hero" aria-labelledby="guide-title">
       <p class="guide__back"><a href="/publishing">Publishing</a></p>
@@ -216,6 +218,9 @@
       </ul>
     </section>
 
+    </div>
+
+    <div class="guide__screen">
     <!-- 3. Proof: pages from the free sample -->
     <section class="guide__section" aria-labelledby="guide-inside">
       <h2 id="guide-inside" class="section-label">Look inside</h2>
@@ -240,6 +245,9 @@
       <p class="guide__note">The free sample holds Chapter 3, Clash Detection, in full.</p>
     </section>
 
+    </div>
+
+    <div class="guide__screen guide__screen--last">
     <!-- 4. Contents -->
     <section class="guide__section" aria-labelledby="guide-contents">
       <h2 id="guide-contents" class="section-label">Contents</h2>
@@ -279,6 +287,7 @@
         endorsed by Autodesk, Inc. Autodesk and Navisworks are trademarks of Autodesk, Inc.
       </p>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer publishing-footer">

@@ -2261,11 +2261,17 @@ a {
 
 }
 
+/* Screens group the sections from 1200px; below that they are not boxes at all. */
+.guide__screen {
+  display: contents;
+}
+
 /*
-  Desktop and Laptop: one section per screen, snapping as the Home page does
-  between its states. The html element already snaps (y mandatory) from
-  1200px; these are the guide's snap points. Each screen starts below the
-  Header, its content set at the top as on Home.
+  Desktop and Laptop: three screens, snapping as the Home page does between
+  its states. The html element already snaps (y mandatory) from 1200px; the
+  screens are the guide's snap points. Each starts the main gap below the
+  Header, as on Home, and the last one leaves room for the footer, so the
+  page ends on a full screen and nothing passes under the Header.
 */
 @media (min-width: 1200px) {
   .guide {
@@ -2274,24 +2280,46 @@ a {
     gap: 0;
   }
 
-  .guide__hero,
-  .guide__section {
+  .guide__screen {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
     min-height: calc(100svh - var(--header-height));
     padding-block: var(--main-gap) 24px;
-    align-content: start;
-    justify-content: flex-start;
     scroll-snap-align: start;
     scroll-snap-stop: always;
     scroll-margin-top: var(--header-height);
   }
 
-  .guide__hero {
-    grid-template-columns: 320px 1fr;
-    gap: 40px 64px;
+  .guide__screen--last {
+    min-height: calc(100svh - var(--header-height) - var(--footer-height));
   }
 
-  .guide-body .publishing-footer {
-    scroll-snap-align: end;
+  .guide__hero {
+    grid-template-columns: 280px 1fr;
+    gap: 32px 64px;
+  }
+
+  .guide__outcomes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+/* Shorter laptop screens (1366x768): a smaller cover keeps the first screen whole. */
+@media (min-width: 1200px) and (max-height: 820px) {
+  .guide__screen {
+    gap: 24px;
+    padding-bottom: 0;
+  }
+
+  .guide__hero {
+    grid-template-columns: 240px 1fr;
+    row-gap: 24px;
+  }
+
+  .guide__intro {
+    gap: 12px;
   }
 }
 
@@ -2395,6 +2423,16 @@ a {
   Header goes back to being transparent rather than showing a band stuck at the
   top of the document.
 */
+/*
+  The guide page keeps the band at every width: its screens scroll under the
+  Header, and the band hides the screen above as it goes.
+*/
+@media (min-width: 1200px) {
+  body.guide-body .site-header__bg {
+    display: block;
+  }
+}
+
 :root:not(.js) .site-header__bg {
   display: none;
 }
