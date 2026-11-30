@@ -24,7 +24,7 @@ JavaScript is deliberately limited to behaviour:
       layout: 1200,
       laptopHeight: 1250
     },
-    contentUrl: "assets/Website_Texts.md"
+    contentUrl: "/assets/Website_Texts.md"
   };
 
   const root = document.documentElement;

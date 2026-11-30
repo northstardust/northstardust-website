@@ -14,7 +14,11 @@ Brand/source master files and anything not needed by the live site live in
 ```
 index.html         Home — a six-state scrolling landing (see "The six-state
                     stage" below)
-publishing.html    Publishing — "Coming soon…"
+publishing.html    Publishing — one card per work, grouped under Apps and
+                    Guides (TILES; the Navisworks guide)
+publishing/navisworks-guide.html
+                   The guide's own page, at /publishing/navisworks-guide. One
+                    folder down, so every local URL in it is root-relative
 privacy.html       Privacy Policy — one column, Inter only, no stage
 404.html           Not found — no header, no footer, no main.js; served by
                     Cloudflare Pages with a 404 status for any unmatched path
@@ -35,9 +39,9 @@ submitted the same redirecting URLs. Search Console reported redirect errors
 and indexed only the home page.
 
 Header and footer markup is duplicated across `index.html`,
-`publishing.html` and `privacy.html` — there is no templating layer in a
-build-free static site. **If you change the header or footer, change it in all
-three.** `404.html` deliberately has neither and is not part of this.
+`publishing.html`, `publishing/navisworks-guide.html` and `privacy.html` —
+there is no templating layer in a build-free static site. **If you change the
+header or footer, change it in all four.** `404.html` deliberately has neither and is not part of this.
 
 ## Files
 

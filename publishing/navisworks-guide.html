@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<!--
+  North Stardust - publishing/navisworks-guide.html
+
+  The guide's own page, served at /publishing/navisworks-guide. It reuses the
+  Publishing shell: the background system, the transparent Header with its
+  band, the Footer and the site button. Only the guide sections are new, and
+  every one of their selectors starts with .guide.
+
+  This file sits one folder down, so every local URL here is root-relative
+  (/styles.css, /assets/...). A relative one would resolve under /publishing/.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Practical Guide to Autodesk Navisworks by Athanasios Zagkliveris</title>
+  <meta name="description" content="A practical guide to Autodesk Navisworks: BIM coordination, clash detection, 4D simulation and 5D quantities. 136 pages, with a free sample.">
+  <link rel="canonical" href="https://northstardust.studio/publishing/navisworks-guide">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="author" content="Athanasios Zagkliveris">
+
+  <meta property="og:type" content="book">
+  <meta property="og:site_name" content="North Stardust">
+  <meta property="og:url" content="https://northstardust.studio/publishing/navisworks-guide">
+  <meta property="og:title" content="Practical Guide to Autodesk Navisworks">
+  <meta property="og:description" content="BIM coordination, clash detection, 4D and 5D workflows. 136 pages, with a free sample.">
+  <meta property="og:image" content="https://northstardust.studio/assets/img/Cover%20Page%20Navisworks%20Guide.png">
+  <meta property="og:image:alt" content="Cover of the Practical Guide to Autodesk Navisworks">
+  <meta property="book:author" content="Athanasios Zagkliveris">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spectral-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-500.woff2" crossorigin>
+
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/main.js" defer></script>
+
+  <!-- Book data for search engines and AI tools. A data block, never run, so the CSP does not apply to it. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "Practical Guide to Autodesk Navisworks",
+    "alternativeHeadline": "BIM Coordination, Clash Detection, 4D and 5D Workflows",
+    "author": {
+      "@type": "Person",
+      "name": "Athanasios Zagkliveris",
+      "jobTitle": "Civil Infrastructure Engineer",
+      "sameAs": "https://www.linkedin.com/in/athanasios-zagkliveris"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "North Stardust Studio",
+      "url": "https://northstardust.studio/"
+    },
+    "bookEdition": "First Edition, Version 1.0",
+    "bookFormat": "https://schema.org/EBook",
+    "numberOfPages": 136,
+    "inLanguage": "en-GB",
+    "datePublished": "2026",
+    "image": "https://northstardust.studio/assets/img/Cover%20Page%20Navisworks%20Guide.png",
+    "url": "https://northstardust.studio/publishing/navisworks-guide",
+    "about": ["Autodesk Navisworks", "BIM coordination", "Clash detection", "4D BIM", "5D BIM"],
+    "offers": {
+      "@type": "Offer",
+      "price": "20.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://northstardust.gumroad.com/l/navisworks-guide"
+    }
+  }
+  </script>
+</head>
+
+<body class="publishing-body guide-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="page-bg" aria-hidden="true">
+    <div class="page-bg__stars"></div>
+    <div class="page-bg__fade"></div>
+    <div class="page-bg__glow"></div>
+  </div>
+
+  <header class="site-header" data-site-header>
+    <!-- The band under the Header, as on the Privacy page: the guide scrolls beneath it. -->
+    <div class="site-header__bg" aria-hidden="true">
+      <div class="page-bg">
+        <div class="page-bg__stars"></div>
+        <div class="page-bg__fade"></div>
+        <div class="page-bg__glow"></div>
+      </div>
+    </div>
+
+    <div class="site-header__inner">
+      <a
+        class="site-header__logo"
+        href="/#hero"
+        aria-label="North Stardust — Home"
+      >
+        <picture>
+          <source
+            srcset="/assets/img/logo-single-line.svg"
+            media="(max-width: 767px)"
+            width="240"
+            height="60"
+          >
+          <img
+            src="/assets/img/logo-double-line.svg"
+            width="240"
+            height="100"
+            alt="North Stardust"
+            decoding="async"
+          >
+        </picture>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Primary navigation">
+        <a href="/#studio">STUDIO</a>
+        <a href="/publishing" aria-current="page">PUBLISHING</a>
+        <a href="/#founder">ABOUT</a>
+        <a class="contact-link" href="/#contact">CONTACT</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Open navigation"
+        data-menu-toggle
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <nav
+        id="mobile-navigation"
+        class="mobile-nav"
+        aria-label="Mobile navigation"
+        hidden
+      >
+        <a href="/#studio">STUDIO</a>
+        <a href="/publishing" aria-current="page">PUBLISHING</a>
+        <a href="/#founder">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="guide" tabindex="-1">
+    <p class="guide__back"><a href="/publishing">Publishing</a></p>
+
+    <!-- 1. Opening: the cover, what it is, the price and the two ways in. -->
+    <section class="guide__hero" aria-labelledby="guide-title">
+      <img
+        class="guide__cover"
+        src="/assets/img/Cover%20Page%20Navisworks%20Guide.png"
+        width="238"
+        height="337"
+        alt="Cover of the Practical Guide to Autodesk Navisworks"
+        decoding="async"
+      >
+      <div class="guide__intro">
+        <p class="product-card__kind">Guide · First Edition</p>
+        <h1 id="guide-title" class="guide__title">Practical Guide to Autodesk Navisworks</h1>
+        <p class="guide__subtitle">BIM Coordination · Clash Detection · 4D and 5D Workflows</p>
+        <p class="guide__lead">
+          A practical, workflow-based guide to Autodesk Navisworks, from federated models and clash detection
+          to 4D construction simulation and 5D quantities.
+        </p>
+        <p class="guide__price">$20</p>
+        <div class="guide__actions">
+          <a class="btn guide__action" href="https://northstardust.gumroad.com/l/navisworks-guide">Buy the guide</a>
+          <a class="btn btn--quiet guide__action" href="https://northstardust.gumroad.com/l/navisworks-guide-free-sample">Read the free sample</a>
+        </div>
+        <p class="guide__facts">136 pages · PDF · Based on Navisworks Manage 2027 · Free updates to the First Edition</p>
+      </div>
+    </section>
+
+    <!-- 2. What the reader will be able to do, one block per part of the workflow. -->
+    <section class="guide__section" aria-labelledby="guide-outcomes">
+      <h2 id="guide-outcomes" class="section-label">What you will be able to do</h2>
+      <ul class="guide__outcomes">
+        <li>
+          <h3>Coordinate models</h3>
+          <p>Prepare and append discipline models, organise them with Selection and Search Sets, and publish agreed milestones as NWD files.</p>
+        </li>
+        <li>
+          <h3>Detect and manage clashes</h3>
+          <p>Set up clash tests and tolerances, group and prioritise results, and run a coordination cycle that closes issues rather than listing them.</p>
+        </li>
+        <li>
+          <h3>Simulate construction in 4D</h3>
+          <p>Import a programme into TimeLiner, link tasks to Sets, and run and maintain a construction simulation.</p>
+        </li>
+        <li>
+          <h3>Take off quantities in 5D</h3>
+          <p>Set up Quantification, combine model-based and manual take-offs, check the figures and export them for cost work.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. Contents by part. -->
+    <section class="guide__section" aria-labelledby="guide-contents">
+      <h2 id="guide-contents" class="section-label">What is inside</h2>
+      <div class="guide__contents">
+        <div>
+          <h3>Part I · BIM Coordination Fundamentals</h3>
+          <ol start="1">
+            <li>Preparing BIM Models for Navisworks</li>
+            <li>Organising BIM Models with Sets</li>
+            <li>Running Clash Detection</li>
+            <li>Managing Clash Results</li>
+            <li>Publishing and Sharing Navisworks Projects</li>
+            <li>Understanding the BIM Coordination Cycle</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Part II · 4D BIM</h3>
+          <ol start="7">
+            <li>Introduction to 4D BIM</li>
+            <li>Building a 4D Construction Simulation</li>
+            <li>Improving Construction Planning with 4D BIM</li>
+          </ol>
+          <h3>Part III · 5D BIM</h3>
+          <ol start="10">
+            <li>Introduction to 5D BIM</li>
+            <li>Understanding Quantification</li>
+            <li>Managing Quantity Take-Offs</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Reference</h3>
+          <ul>
+            <li>Appendix A · Workspace Reference</li>
+            <li>Appendix B · Troubleshooting</li>
+            <li>Appendix C · Coordination Quick Reference</li>
+            <li>Glossary and Index</li>
+          </ul>
+        </div>
+      </div>
+      <p class="guide__note">Every chapter ends with its Common Mistakes and Key Takeaways. 32 figures and 113 tables in all.</p>
+    </section>
+
+    <!-- 4. Pages from the free sample. -->
+    <section class="guide__section" aria-labelledby="guide-inside">
+      <h2 id="guide-inside" class="section-label">Look inside</h2>
+      <ul class="guide__pages">
+        <li>
+          <img src="/assets/img/navisworks/page-41-clash-results.jpg" width="640" height="906" alt="Page 41, Figure 3.3, reviewing clash results in Clash Detective" loading="lazy" decoding="async">
+          <p>Chapter 3 · Clash results</p>
+        </li>
+        <li>
+          <img src="/assets/img/navisworks/page-42-common-mistakes.jpg" width="640" height="906" alt="Page 42, with the clash status and report format tables and the Common Mistakes box" loading="lazy" decoding="async">
+          <p>Common Mistakes</p>
+        </li>
+        <li>
+          <img src="/assets/img/navisworks/page-71-timeliner.jpg" width="640" height="906" alt="Page 71, from Chapter 8, importing a construction programme into TimeLiner" loading="lazy" decoding="async">
+          <p>Chapter 8 · TimeLiner</p>
+        </li>
+        <li>
+          <img src="/assets/img/navisworks/page-122-quick-reference.jpg" width="640" height="906" alt="Page 122, the opening of Appendix C, the Coordination Quick Reference" loading="lazy" decoding="async">
+          <p>Coordination Quick Reference</p>
+        </li>
+      </ul>
+      <p class="guide__note">
+        The free sample includes Chapter 3 in full, with its figures, tables, procedures and Common Mistakes,
+        so you can judge the guide on a complete piece of work.
+      </p>
+      <a class="btn btn--quiet guide__action" href="https://northstardust.gumroad.com/l/navisworks-guide-free-sample">Read Chapter 3 free</a>
+    </section>
+
+    <!-- 5. Reading routes, from Table 0.5 of the guide. -->
+    <section class="guide__section" aria-labelledby="guide-readers">
+      <h2 id="guide-readers" class="section-label">Who it is for</h2>
+      <table class="guide__table">
+        <thead>
+          <tr><th scope="col">If you are a</th><th scope="col">Start with</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">BIM Coordinator or Technician</th><td>Everything, in order</td></tr>
+          <tr><th scope="row">Civil, Structural or MEP Engineer</th><td>Chapters 1 to 4</td></tr>
+          <tr><th scope="row">Architect</th><td>Chapters 1 to 4</td></tr>
+          <tr><th scope="row">Project or Construction Manager</th><td>Introduction and Chapter 6</td></tr>
+          <tr><th scope="row">Quantity Surveyor or Estimator</th><td>Introduction, Chapters 1 and 2, then Part III</td></tr>
+          <tr><th scope="row">Engineering student</th><td>Everything, in order</td></tr>
+          <tr><th scope="row">Experienced Navisworks user</th><td>Appendix A, then the chapter you need</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. The author. -->
+    <section class="guide__section guide__author" aria-labelledby="guide-author">
+      <picture>
+        <source srcset="/assets/img/founder-rounded.avif" type="image/avif">
+        <img class="guide__portrait" src="/assets/img/founder-rounded.png" width="160" height="160" alt="Athanasios Zagkliveris" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <h2 id="guide-author" class="section-label">About the author</h2>
+        <p class="guide__author-name">Athanasios Zagkliveris</p>
+        <p>
+          A Civil Infrastructure Engineer with a background in civil engineering, BIM, 3D visualisation and
+          digital production. The guide grew out of his series of LinkedIn articles on Navisworks, reviewed,
+          expanded and brought together into one structured reference.
+        </p>
+        <a class="guide__link" href="https://www.linkedin.com/in/athanasios-zagkliveris" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </section>
+
+    <!-- 7. Buy, a second time, with what the buyer receives. -->
+    <section class="guide__section guide__buy" aria-labelledby="guide-buy">
+      <h2 id="guide-buy" class="section-label">Get the guide</h2>
+      <p class="guide__price">$20</p>
+      <ul class="guide__promises">
+        <li>The complete PDF, 136 pages</li>
+        <li>Free updates to the First Edition</li>
+        <li>Team or training licences on request through <a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn guide__action" href="https://northstardust.gumroad.com/l/navisworks-guide">Buy the guide</a>
+      <p class="guide__also">Also available on <a href="https://leanpub.com/navisworks-guide">Leanpub</a>.</p>
+    </section>
+
+    <!-- 8. Questions. -->
+    <section class="guide__section" aria-labelledby="guide-questions">
+      <h2 id="guide-questions" class="section-label">Questions</h2>
+      <dl class="guide__faq">
+        <dt>Which version of Navisworks does it use?</dt>
+        <dd>Navisworks Manage 2027. The workflows apply across recent releases; menu positions may differ slightly.</dd>
+        <dt>Which edition of Navisworks do I need?</dt>
+        <dd>Clash Detective, in Chapters 3 and 4, is available only in Navisworks Manage. With Navisworks Simulate, every other workflow in the guide is open to you.</dd>
+        <dt>How do I get updates?</dt>
+        <dd>Updates to the First Edition are free and reach you through the store you bought from.</dd>
+        <dt>I found an error. Where do I report it?</dt>
+        <dd>Through <a href="/#contact">Contact</a>. Confirmed corrections are published with the next update.</dd>
+      </dl>
+    </section>
+
+    <!-- 9. Details and the independence notice, as worded in the guide. -->
+    <section class="guide__section guide__details" aria-labelledby="guide-details">
+      <h2 id="guide-details" class="section-label">Details</h2>
+      <dl class="guide__facts-list">
+        <div><dt>Author</dt><dd>Athanasios Zagkliveris</dd></div>
+        <div><dt>Publisher</dt><dd>North Stardust Studio</dd></div>
+        <div><dt>Edition</dt><dd>First Edition, Version 1.0</dd></div>
+        <div><dt>Published</dt><dd>2026</dd></div>
+        <div><dt>Language</dt><dd>English (United Kingdom)</dd></div>
+        <div><dt>Format</dt><dd>PDF, 136 pages</dd></div>
+      </dl>
+      <p class="guide__notice">
+        This is an independent educational publication. It is not affiliated with, sponsored by, endorsed by or
+        approved by Autodesk, Inc. Autodesk and Navisworks are trademarks of Autodesk, Inc.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer publishing-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__logo" aria-hidden="true">
+        <img
+          src="/assets/img/logo-single-line.svg"
+          width="240"
+          height="60"
+          alt=""
+          decoding="async"
+        >
+      </div>
+
+      <a
+        class="site-footer__linkedin"
+        href="https://www.linkedin.com/company/northstardust"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LINKEDIN
+      </a>
+
+      <a class="site-footer__privacy" href="/privacy">Privacy Policy</a>
+
+      <p class="site-footer__legal">© 2026 North Stardust Studio</p>
+    </div>
+  </footer>
+</body>
+</html>

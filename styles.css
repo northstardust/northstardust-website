@@ -835,6 +835,20 @@ a {
   font: 400 30px/1.1 var(--font-sans);
 }
 
+/* The guide's name leads to its own page. It keeps the title's colour and
+   gains its underline only on hover or focus, so the composition is unchanged. */
+.studio-work__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.studio-work__title a:hover,
+.studio-work__title a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
 /* 24px between the parts of the Tool and Worlds subsections. */
 .studio-work--tool,
 .studio-work--ip {
@@ -1867,6 +1881,404 @@ a {
    sets height:100%. Releasing it here lets the row fill the footer. */
 .publishing-footer .site-footer__inner {
   height: auto;
+}
+
+/* ==========================================================
+   PUBLISHING: GROUPS AND THE GUIDE CARD
+   publishing.html
+
+   The works are grouped under small labels (Apps, Guides) so the page can
+   grow. The guide card is the TILES card with the cover where the app has its
+   icon, and two actions where TILES has one.
+   ========================================================== */
+
+.publishing-list__group {
+  margin-bottom: -16px;
+  color: var(--peach);
+  font-size: var(--link-size);
+}
+
+.product-card__cover-link {
+  align-self: start;
+}
+
+.product-card__cover {
+  display: block;
+  width: 96px;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+.product-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* A second action beside the main one: the same pill, outlined, so the main
+   action stays the one that stands out. */
+.btn--quiet {
+  background: transparent;
+  color: var(--peach);
+  box-shadow: inset 0 0 0 1px var(--peach);
+}
+
+.btn--quiet:hover,
+.btn--quiet:focus-visible {
+  background: transparent;
+  color: var(--gold-light);
+  box-shadow: inset 0 0 0 1px var(--gold-light);
+}
+
+@media (max-width: 767px) {
+  .product-card__cover {
+    width: 96px;
+  }
+}
+
+/* ==========================================================
+   GUIDE PAGE
+   publishing/navisworks-guide.html
+
+   Reuses the Publishing shell: .publishing-body for the column, the shared
+   Header with its band, .publishing-footer and the site button. Every rule
+   below is scoped under .guide, so nothing here reaches another page.
+   ========================================================== */
+
+.guide {
+  flex: 1;
+  width: min(100%, 1000px);
+  margin-inline: auto;
+  padding: 48px var(--gutter) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  color: var(--ivory);
+  font: 400 var(--body-size)/1.5 var(--font-serif);
+}
+
+.guide ol,
+.guide dl,
+.guide dd,
+.guide figure {
+  margin: 0;
+}
+
+.guide a:not(.btn) {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.guide a:not(.btn):hover,
+.guide a:not(.btn):focus-visible {
+  color: var(--peach);
+}
+
+.guide__back {
+  margin-bottom: -40px;
+  font: 500 var(--link-size)/1.2 var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide__back a::before {
+  content: "\2190\00a0";
+}
+
+.guide__hero {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.guide__cover {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+}
+
+.guide__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.guide__title {
+  color: var(--ivory);
+  font: 400 var(--major-size)/1.1 var(--font-brand);
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.guide__subtitle {
+  color: var(--gold-light);
+  font: 500 var(--link-size)/1.4 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide__price {
+  color: var(--gold-light);
+  font: 400 40px/1 var(--font-brand);
+}
+
+.guide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.guide__action {
+  height: 44px;
+}
+
+.guide__facts,
+.guide__note,
+.guide__also,
+.guide__notice {
+  color: var(--peach);
+  font-size: var(--link-size);
+}
+
+.guide__section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 48px;
+  border-top: 1px solid rgb(242 214 138 / 0.35);
+}
+
+.guide h3 {
+  color: var(--gold-light);
+  font: 500 var(--link-size)/1.3 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.guide__outcomes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+
+.guide__outcomes li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide__contents {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  font-size: 18px;
+}
+
+.guide__contents > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide__contents ol,
+.guide__contents ul {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 1.4em;
+}
+
+.guide__contents ol {
+  list-style: decimal;
+}
+
+.guide__contents ul {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.guide__contents ol + h3 {
+  margin-top: 12px;
+}
+
+.guide__pages {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.guide__pages li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide__pages img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+}
+
+.guide__pages p {
+  color: var(--peach);
+  font: 500 14px/1.3 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.guide__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 18px;
+}
+
+.guide__table th,
+.guide__table td {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid rgb(242 214 138 / 0.2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide__table thead th {
+  color: var(--gold-light);
+  font: 500 14px/1.3 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide__table tbody th {
+  font-weight: 400;
+  color: var(--ivory);
+}
+
+.guide__author {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 32px;
+}
+
+.guide__author > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.guide__portrait {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+}
+
+.guide__author-name {
+  color: var(--ivory);
+  font: 400 32px/1.1 var(--font-brand);
+}
+
+.guide__promises {
+  display: grid;
+  gap: 8px;
+}
+
+.guide__promises li::before {
+  content: "\2726\00a0\00a0";
+  color: var(--gold-light);
+}
+
+.guide__faq {
+  display: grid;
+  gap: 8px;
+}
+
+.guide__faq dt {
+  color: var(--gold-light);
+}
+
+.guide__faq dd + dt {
+  margin-top: 16px;
+}
+
+.guide__facts-list {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+
+.guide__facts-list dt {
+  color: var(--peach);
+  font: 500 14px/1.3 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide__facts-list dd {
+  font-size: 18px;
+}
+
+@media (max-width: 1023px) {
+  .guide__pages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide__contents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .guide {
+    gap: 48px;
+    padding-top: 32px;
+  }
+
+  .guide__back {
+    margin-bottom: -24px;
+  }
+
+  .guide__hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .guide__cover {
+    width: 200px;
+  }
+
+  .guide__section {
+    padding-top: 32px;
+  }
+
+  .guide__outcomes,
+  .guide__contents,
+  .guide__facts-list {
+    grid-template-columns: 1fr;
+  }
+
+  .guide__pages {
+    gap: 16px;
+  }
+
+  .guide__author {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .guide__portrait {
+    width: 120px;
+    height: 120px;
+  }
 }
 
 /* ==========================================================
