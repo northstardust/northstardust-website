@@ -2500,11 +2500,11 @@ a {
   top of the document.
 */
 /*
-  The guide page keeps the band at every width: its screens scroll under the
-  Header, and the band hides the screen above as it goes.
+  Publishing and the guide page keep the band at every width: their content
+  scrolls under the Header, and the band hides it as it goes.
 */
 @media (min-width: 1200px) {
-  body.guide-body .site-header__bg {
+  body.publishing-body .site-header__bg {
     display: block;
   }
 }
