@@ -1909,8 +1909,10 @@ a {
     padding-block: 24px;
   }
 
+  /* The same edges as Home: the content width less a gutter each side, so the
+     label and the cards line up with the logo, Contact and the footer. */
   .publishing-list {
-    width: min(100%, var(--content-width));
+    width: min(100%, calc(var(--content-width) - var(--gutter) * 2));
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 32px;
@@ -1933,7 +1935,7 @@ a {
     grid-template-rows: repeat(5, auto) 1fr;
     column-gap: 24px;
     row-gap: 12px;
-    padding: 24px 32px;
+    padding: 24px;
   }
 
   .publishing-group .product-card__body {
