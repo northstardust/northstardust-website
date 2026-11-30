@@ -1928,7 +1928,6 @@ a {
   */
   .publishing-group .product-card {
     flex: 1;
-    grid-template-columns: 96px 1fr;
     /* Five rows of copy, then one that takes the spare height, so every
        card's action sits at the bottom of the card. */
     grid-template-rows: repeat(5, auto) 1fr;
@@ -1980,9 +1979,14 @@ a {
   align-self: start;
 }
 
+/* The cover fills the height of the label and the name beside it. */
+.product-card--guide {
+  grid-template-columns: 128px 1fr;
+}
+
 .product-card__cover {
   display: block;
-  width: 96px;
+  width: 128px;
   height: auto;
   border-radius: 4px;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
@@ -2010,8 +2014,8 @@ a {
 }
 
 @media (max-width: 767px) {
-  .product-card__cover {
-    width: 96px;
+  .product-card--guide {
+    grid-template-columns: 1fr;
   }
 }
 
