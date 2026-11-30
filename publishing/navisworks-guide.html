@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<!--
+  North Stardust - publishing/navisworks-guide.html
+
+  The guide's own page, served at /publishing/navisworks-guide. It reuses the
+  Publishing shell: the background system, the transparent Header with its
+  band, the Footer and the site button. Only the guide sections are new, and
+  every one of their selectors starts with .guide.
+
+  This file sits one folder down, so every local URL here is root-relative
+  (/styles.css, /assets/...). A relative one would resolve under /publishing/.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Practical Guide to Autodesk Navisworks by Athanasios Zagkliveris</title>
+  <meta name="description" content="The whole Navisworks coordination workflow in one practical reference: clash detection, 4D simulation and 5D quantities. 136 pages, free sample.">
+  <link rel="canonical" href="https://northstardust.studio/publishing/navisworks-guide">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="author" content="Athanasios Zagkliveris">
+
+  <meta property="og:type" content="book">
+  <meta property="og:site_name" content="North Stardust">
+  <meta property="og:url" content="https://northstardust.studio/publishing/navisworks-guide">
+  <meta property="og:title" content="Practical Guide to Autodesk Navisworks">
+  <meta property="og:description" content="BIM coordination, clash detection, 4D and 5D workflows. 136 pages, with a free sample.">
+  <meta property="og:image" content="https://northstardust.studio/assets/img/Cover%20Page%20Navisworks%20Guide.png">
+  <meta property="og:image:alt" content="Cover of the Practical Guide to Autodesk Navisworks">
+  <meta property="book:author" content="Athanasios Zagkliveris">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/spectral-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-500.woff2" crossorigin>
+
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/main.js" defer></script>
+
+  <!-- Book data for search engines and AI tools. A data block, never run, so the CSP does not apply to it. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "Practical Guide to Autodesk Navisworks",
+    "alternativeHeadline": "BIM Coordination, Clash Detection, 4D and 5D Workflows",
+    "author": {
+      "@type": "Person",
+      "name": "Athanasios Zagkliveris",
+      "jobTitle": "Civil Infrastructure Engineer",
+      "sameAs": "https://www.linkedin.com/in/athanasios-zagkliveris"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "North Stardust Studio",
+      "url": "https://northstardust.studio/"
+    },
+    "bookEdition": "First Edition, Version 1.0",
+    "bookFormat": "https://schema.org/EBook",
+    "numberOfPages": 136,
+    "inLanguage": "en-GB",
+    "datePublished": "2026",
+    "image": "https://northstardust.studio/assets/img/Cover%20Page%20Navisworks%20Guide.png",
+    "url": "https://northstardust.studio/publishing/navisworks-guide",
+    "about": ["Autodesk Navisworks", "BIM coordination", "Clash detection", "4D BIM", "5D BIM"],
+    "offers": {
+      "@type": "Offer",
+      "price": "20.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://northstardust.gumroad.com/l/navisworks-guide"
+    }
+  }
+  </script>
+</head>
+
+<body class="publishing-body guide-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="page-bg" aria-hidden="true">
+    <div class="page-bg__stars"></div>
+    <div class="page-bg__fade"></div>
+    <div class="page-bg__glow"></div>
+  </div>
+
+  <header class="site-header" data-site-header>
+    <!-- The band under the Header, as on the Privacy page: the guide scrolls beneath it. -->
+    <div class="site-header__bg" aria-hidden="true">
+      <div class="page-bg">
+        <div class="page-bg__stars"></div>
+        <div class="page-bg__fade"></div>
+        <div class="page-bg__glow"></div>
+      </div>
+    </div>
+
+    <div class="site-header__inner">
+      <a
+        class="site-header__logo"
+        href="/#hero"
+        aria-label="North Stardust — Home"
+      >
+        <picture>
+          <source
+            srcset="/assets/img/logo-single-line.svg"
+            media="(max-width: 767px)"
+            width="240"
+            height="60"
+          >
+          <img
+            src="/assets/img/logo-double-line.svg"
+            width="240"
+            height="100"
+            alt="North Stardust"
+            decoding="async"
+          >
+        </picture>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Primary navigation">
+        <a href="/#studio">STUDIO</a>
+        <a href="/publishing" aria-current="page">PUBLISHING</a>
+        <a href="/#founder">ABOUT</a>
+        <a class="contact-link" href="/#contact">CONTACT</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Open navigation"
+        data-menu-toggle
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <nav
+        id="mobile-navigation"
+        class="mobile-nav"
+        aria-label="Mobile navigation"
+        hidden
+      >
+        <a href="/#studio">STUDIO</a>
+        <a href="/publishing" aria-current="page">PUBLISHING</a>
+        <a href="/#founder">ABOUT</a>
+        <a href="/#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="guide" tabindex="-1">
+    <!--
+      Order: what it is, with every way to get it in one place; what the
+      reader gains; pages from the sample; contents. Each fact appears once.
+      From 1200px the sections are grouped into three screens and the page
+      snaps between them, as the Home page does between its states: the guide
+      with what you will learn; the pages; the contents with the footer.
+    -->
+
+    <div class="guide__screen">
+    <!-- 1. Opening: format, price and the stores together -->
+    <section class="guide__hero" aria-labelledby="guide-title">
+      <p class="guide__back"><a href="/publishing">Publishing</a></p>
+      <a class="guide__page-link" href="/assets/img/Cover%20Page%20Navisworks%20Guide.png" data-lightbox aria-label="Cover of the Practical Guide to Autodesk Navisworks, full size">
+        <img
+          class="guide__cover"
+          src="/assets/img/Cover%20Page%20Navisworks%20Guide.png"
+          width="238"
+          height="337"
+          alt="Cover of the Practical Guide to Autodesk Navisworks"
+          decoding="async"
+        >
+      </a>
+      <div class="guide__intro">
+        <p class="product-card__kind">Guide · First Edition</p>
+        <h1 id="guide-title" class="guide__title">Practical Guide to Autodesk Navisworks</h1>
+        <p class="guide__subtitle">BIM Coordination · Clash Detection · 4D and 5D Workflows</p>
+        <p class="guide__lead">
+          The whole coordination workflow in one practical reference, from federated models to 4D simulation
+          and 5D quantities.
+        </p>
+        <p class="guide__facts">PDF · 136 pages · Navisworks Manage 2027</p>
+        <p class="guide__facts">The free sample holds Chapter 3, Clash Detection, in full.</p>
+        <div class="guide__actions">
+          <p class="guide__price">$20</p>
+          <a class="btn guide__action" href="https://northstardust.gumroad.com/l/navisworks-guide">Buy on Gumroad</a>
+          <a class="btn guide__action" href="https://leanpub.com/navisworks-guide">Buy on Leanpub</a>
+          <a class="btn btn--quiet guide__action" href="/assets/downloads/navisworks-guide-free-sample.pdf" download>Free sample</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. What the reader gains -->
+    <section class="guide__section" aria-labelledby="guide-outcomes">
+      <h2 id="guide-outcomes" class="section-label">What you will learn</h2>
+      <ul class="guide__outcomes">
+        <li>
+          <h3>Coordinate models</h3>
+          <p>Prepare, organise and publish discipline models with Sets.</p>
+        </li>
+        <li>
+          <h3>Manage clashes</h3>
+          <p>Test, group and resolve clashes through a working coordination cycle.</p>
+        </li>
+        <li>
+          <h3>Simulate in 4D</h3>
+          <p>Link a construction programme to the model in TimeLiner.</p>
+        </li>
+        <li>
+          <h3>Take off in 5D</h3>
+          <p>Produce, check and export quantities for cost work.</p>
+        </li>
+      </ul>
+    </section>
+
+    </div>
+
+    <div class="guide__screen">
+    <!-- 3. Proof: pages from the free sample -->
+    <section class="guide__section" aria-labelledby="guide-inside">
+      <h2 id="guide-inside" class="section-label">Look inside</h2>
+      <ul class="guide__pages">
+        <li>
+          <a class="guide__page-link" href="/assets/img/navisworks/page-41-clash-results-large.jpg" data-lightbox aria-label="Page 41, Figure 3.3, reviewing clash results in Clash Detective, full size">
+            <img src="/assets/img/navisworks/page-41-clash-results.jpg" width="640" height="906" alt="Page 41, Figure 3.3, reviewing clash results in Clash Detective" loading="lazy" decoding="async">
+          </a>
+          <p>Clash results</p>
+        </li>
+        <li>
+          <a class="guide__page-link" href="/assets/img/navisworks/page-42-common-mistakes-large.jpg" data-lightbox aria-label="Page 42, with the clash status and report format tables and the Common Mistakes box, full size">
+            <img src="/assets/img/navisworks/page-42-common-mistakes.jpg" width="640" height="906" alt="Page 42, with the clash status and report format tables and the Common Mistakes box" loading="lazy" decoding="async">
+          </a>
+          <p>Common Mistakes</p>
+        </li>
+        <li>
+          <a class="guide__page-link" href="/assets/img/navisworks/page-71-timeliner-large.jpg" data-lightbox aria-label="Page 71, from Chapter 8, importing a construction programme into TimeLiner, full size">
+            <img src="/assets/img/navisworks/page-71-timeliner.jpg" width="640" height="906" alt="Page 71, from Chapter 8, importing a construction programme into TimeLiner" loading="lazy" decoding="async">
+          </a>
+          <p>TimeLiner</p>
+        </li>
+        <li>
+          <a class="guide__page-link" href="/assets/img/navisworks/page-122-quick-reference-large.jpg" data-lightbox aria-label="Page 122, the opening of Appendix C, the Coordination Quick Reference, full size">
+            <img src="/assets/img/navisworks/page-122-quick-reference.jpg" width="640" height="906" alt="Page 122, the opening of Appendix C, the Coordination Quick Reference" loading="lazy" decoding="async">
+          </a>
+          <p>Quick Reference</p>
+        </li>
+      </ul>
+      <p class="guide__note">Tap a page to see it full size.</p>
+    </section>
+
+    </div>
+
+    <div class="guide__screen guide__screen--last">
+    <!-- 4. Contents -->
+    <section class="guide__section" aria-labelledby="guide-contents">
+      <h2 id="guide-contents" class="section-label">Contents</h2>
+      <div class="guide__contents">
+        <div>
+          <h3>Part I · BIM Coordination</h3>
+          <ol start="1">
+            <li>Preparing BIM Models</li>
+            <li>Organising Models with Sets</li>
+            <li>Running Clash Detection</li>
+            <li>Managing Clash Results</li>
+            <li>Publishing and Sharing</li>
+            <li>The Coordination Cycle</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Part II · 4D BIM</h3>
+          <ol start="7">
+            <li>Introduction to 4D BIM</li>
+            <li>Building a 4D Simulation</li>
+            <li>Improving Construction Planning</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Part III · 5D BIM</h3>
+          <ol start="10">
+            <li>Introduction to 5D BIM</li>
+            <li>Understanding Quantification</li>
+            <li>Managing Quantity Take-Offs</li>
+          </ol>
+        </div>
+      </div>
+      <p class="guide__note">Appendices: Workspace Reference, Troubleshooting and Coordination Quick Reference. Glossary and Index.</p>
+      <p class="guide__note">Every chapter closes with Common Mistakes and Key Takeaways.</p>
+      <p class="guide__notice">
+        Version 1.0 · North Stardust Studio · 2026. An independent publication, not affiliated with or
+        endorsed by Autodesk, Inc. Autodesk and Navisworks are trademarks of Autodesk, Inc.
+      </p>
+    </section>
+    </div>
+
+    <!-- The sample pages at full size. main.js opens it from a page link; without JavaScript the link opens the image itself. -->
+    <dialog class="guide-lightbox" aria-label="Sample page, full size" data-lightbox-dialog>
+      <img class="guide-lightbox__image" alt="">
+      <button class="guide-lightbox__close" type="button" aria-label="Close" data-lightbox-close>×</button>
+    </dialog>
+  </main>
+
+  <footer class="site-footer publishing-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__logo" aria-hidden="true">
+        <img
+          src="/assets/img/logo-single-line.svg"
+          width="240"
+          height="60"
+          alt=""
+          decoding="async"
+        >
+      </div>
+
+      <a
+        class="site-footer__linkedin"
+        href="https://www.linkedin.com/company/northstardust"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LINKEDIN
+      </a>
+
+      <a class="site-footer__privacy" href="/privacy">Privacy Policy</a>
+
+      <p class="site-footer__legal">© 2026 North Stardust Studio</p>
+    </div>
+  </footer>
+</body>
+</html>

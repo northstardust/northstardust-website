@@ -5,7 +5,8 @@
 ## Pages
 
 - [Home](https://northstardust.studio/): The studio's hero statement and its focus — The Compass, The Studio and its work, The Horizon, and Athanasios Zagkliveris, Founder and Creative Director.
-- [Publishing](https://northstardust.studio/publishing): North Stardust's published work. Coming soon.
+- [Publishing](https://northstardust.studio/publishing): North Stardust's published work: TILES, the business planning app, and the Practical Guide to Autodesk Navisworks.
+- [Practical Guide to Autodesk Navisworks](https://northstardust.studio/publishing/navisworks-guide): A 136-page guide by Athanasios Zagkliveris to BIM coordination, clash detection, and 4D and 5D workflows in Navisworks Manage 2027, with a free sample.
 - [Privacy Policy](https://northstardust.studio/privacy): How the site handles personal data — the contact form, analytics, and the rights a visitor has.
 - [Terms of Use: Tiles](https://northstardust.studio/terms): The terms for using Tiles, the business planning app at app.northstardust.studio.
 

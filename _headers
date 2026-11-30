@@ -12,5 +12,10 @@
 # CSS and JS are deliberately left on the default. Their filenames carry no
 # hash, so a long cache would strand visitors on an old stylesheet after a
 # deploy — the one thing that would actually be worth avoiding here.
+# The guide's free sample downloads rather than opening in a tab, under a
+# readable file name.
+/assets/downloads/navisworks-guide-free-sample.pdf
+  Content-Disposition: attachment; filename="Practical Guide to Autodesk Navisworks - Free Sample.pdf"
+
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable

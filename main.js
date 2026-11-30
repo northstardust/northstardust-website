@@ -9,6 +9,7 @@ JavaScript is deliberately limited to behaviour:
 - Mobile navigation.
 - Website Texts synchronisation.
 - Existing contact form validation/submission.
+- Guide sample pages at full size.
 - No CSS layout recreation.
 - No wheel/touch scrolling interception.
 - No seventh state.
@@ -24,7 +25,7 @@ JavaScript is deliberately limited to behaviour:
       layout: 1200,
       laptopHeight: 1250
     },
-    contentUrl: "assets/Website_Texts.md"
+    contentUrl: "/assets/Website_Texts.md"
   };
 
   const root = document.documentElement;
@@ -1886,6 +1887,54 @@ JavaScript is deliberately limited to behaviour:
     history.replaceState(null, "", `${url}#${target}`);
   }
 
+  /* ----------------------------------------------------------
+     Guide sample pages at full size
+     publishing/navisworks-guide.html only. A page link opens its large image
+     in a modal dialog; a tap anywhere, the close button or Escape closes it,
+     and the arrow keys move between the pages. Without JavaScript the link
+     opens the image itself.
+     ---------------------------------------------------------- */
+
+  function bindGuideLightbox() {
+    const dialog = document.querySelector("[data-lightbox-dialog]");
+    const links = [...document.querySelectorAll("[data-lightbox]")];
+
+    if (!dialog || !links.length || typeof dialog.showModal !== "function") return;
+
+    const image = dialog.querySelector("img");
+    let current = 0;
+    let opener = null;
+
+    function show(index) {
+      current = (index + links.length) % links.length;
+      const link = links[current];
+      image.src = link.getAttribute("href");
+      image.alt = link.querySelector("img").alt;
+    }
+
+    links.forEach((link, index) => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        opener = link;
+        show(index);
+        dialog.showModal();
+      });
+    });
+
+    /* Any tap closes it: on the page, the backdrop or the button. */
+    dialog.addEventListener("click", () => dialog.close());
+
+    dialog.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight") show(current + 1);
+      if (event.key === "ArrowLeft") show(current - 1);
+    });
+
+    dialog.addEventListener("close", () => {
+      image.removeAttribute("src");
+      if (opener) opener.focus();
+    });
+  }
+
   function initialise() {
     /*
       The state is derived from the scroll position, so a restored scroll
@@ -1903,6 +1952,7 @@ JavaScript is deliberately limited to behaviour:
     bindMobileNavigation();
     bindContactForm();
     bindHeaderBackdrop();
+    bindGuideLightbox();
     bindAnalyticsConsent();
 
     window.addEventListener(

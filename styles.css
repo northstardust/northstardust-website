@@ -835,6 +835,20 @@ a {
   font: 400 30px/1.1 var(--font-sans);
 }
 
+/* The guide's name leads to its own page. It keeps the title's colour and
+   gains its underline only on hover or focus, so the composition is unchanged. */
+.studio-work__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.studio-work__title a:hover,
+.studio-work__title a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
 /* 24px between the parts of the Tool and Worlds subsections. */
 .studio-work--tool,
 .studio-work--ip {
@@ -1870,6 +1884,522 @@ a {
 }
 
 /* ==========================================================
+   PUBLISHING: GROUPS AND THE GUIDE CARD
+   publishing.html
+
+   The works are grouped under small labels (Apps, Guides) so the page can
+   grow. The guide card is the TILES card with the cover where the app has its
+   icon, and two actions where TILES has one.
+   ========================================================== */
+
+/* One wrapper per work; side by side, each stretches to the row's height. */
+.publishing-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+  Side by side from the Laptop width up, so both works are seen at once and
+  the page does not scroll under the Header. The groups share one row; each
+  card stretches to the taller one, so their edges line up.
+*/
+@media (min-width: 1200px) {
+  /* A tighter vertical rhythm here, so the pair fits a 1440x900 screen. */
+  /* The label starts where Home's first label does: the main gap below the
+     Header, at the top rather than centred. */
+  .publishing-page {
+    place-items: start center;
+    padding-block: var(--main-gap) 24px;
+  }
+
+  /* The same edges as Home: the content width less a gutter each side, so the
+     label and the cards line up with the logo, Contact and the footer. */
+  .publishing-list {
+    width: min(100%, calc(var(--content-width) - var(--gutter) * 2));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 24px;
+  }
+
+  .publishing-list__label {
+    grid-column: 1 / -1;
+  }
+
+  /*
+    In a half-width card the icon column would squeeze the copy into a narrow
+    strip. Here the icon or cover sits beside the label and the name only, and
+    everything below runs the full width of the card.
+  */
+  .publishing-group .product-card {
+    flex: 1;
+    /* Five rows of copy, then one that takes the spare height, so every
+       card's action sits at the bottom of the card. */
+    grid-template-rows: repeat(5, auto) 1fr;
+    column-gap: 24px;
+    row-gap: 12px;
+    padding: 24px;
+  }
+
+  .publishing-group .product-card__body {
+    display: contents;
+  }
+
+  .publishing-group .product-card__icon,
+  .publishing-group .product-card__cover-link {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .publishing-group .product-card__kind,
+  .publishing-group .product-card__name {
+    grid-column: 2;
+    align-self: end;
+  }
+
+  .publishing-group .product-card__name {
+    align-self: start;
+  }
+
+  .publishing-group .product-card__tagline,
+  .publishing-group .product-card__text,
+  .publishing-group .product-card__platforms,
+  .publishing-group .product-card__actions,
+  .publishing-group .product-card > .product-card__body > .product-card__action {
+    grid-column: 1 / -1;
+  }
+
+  .publishing-group .product-card__action {
+    justify-self: start;
+    margin-top: 0;
+  }
+
+  .publishing-group .product-card > .product-card__body > .product-card__action,
+  .publishing-group .product-card__actions {
+    align-self: end;
+  }
+}
+
+.product-card__cover-link {
+  align-self: start;
+}
+
+/* The cover fills the height of the label and the name beside it. */
+.product-card--guide {
+  grid-template-columns: 128px 1fr;
+}
+
+.product-card__cover {
+  display: block;
+  width: 128px;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+.product-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* A second action beside the main one: the same pill, outlined, so the main
+   action stays the one that stands out. */
+.btn--quiet {
+  background: transparent;
+  color: var(--peach);
+  box-shadow: inset 0 0 0 1px var(--peach);
+}
+
+.btn--quiet:hover,
+.btn--quiet:focus-visible {
+  background: transparent;
+  color: var(--gold-light);
+  box-shadow: inset 0 0 0 1px var(--gold-light);
+}
+
+@media (max-width: 767px) {
+  .product-card--guide {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================
+   GUIDE PAGE
+   publishing/navisworks-guide.html
+
+   Reuses the Publishing shell: .publishing-body for the column, the shared
+   Header with its band, .publishing-footer and the site button. Every rule
+   below is scoped under .guide, so nothing here reaches another page.
+   ========================================================== */
+
+.guide {
+  flex: 1;
+  width: min(100%, 1000px);
+  margin-inline: auto;
+  padding: 48px var(--gutter) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  color: var(--ivory);
+  font: 400 var(--body-size)/1.5 var(--font-serif);
+}
+
+.guide ol,
+.guide dl,
+.guide dd,
+.guide figure {
+  margin: 0;
+}
+
+.guide a:not(.btn) {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.guide a:not(.btn):hover,
+.guide a:not(.btn):focus-visible {
+  color: var(--peach);
+}
+
+.guide__back {
+  grid-column: 1 / -1;
+  margin-bottom: -16px;
+  font: 500 var(--link-size)/1.2 var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide__back a::before {
+  content: "\2190\00a0";
+}
+
+.guide__hero {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.guide__cover {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+}
+
+.guide__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.guide__title {
+  color: var(--ivory);
+  font: 400 var(--major-size)/1.1 var(--font-brand);
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.guide__subtitle {
+  color: var(--gold-light);
+  font: 500 var(--link-size)/1.4 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide__price {
+  color: var(--gold-light);
+  font: 400 40px/1 var(--font-brand);
+}
+
+/* The price leads the row of buy buttons. */
+.guide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.guide__actions .guide__price {
+  margin-right: 8px;
+}
+
+/* Beside the cover, the row of price and buttons sits on the cover's bottom edge. */
+@media (min-width: 768px) {
+  .guide__intro {
+    align-self: stretch;
+  }
+
+  .guide__actions {
+    margin-top: auto;
+  }
+}
+
+.guide__action {
+  height: 44px;
+}
+
+.guide__facts,
+.guide__note,
+.guide__notice {
+  color: var(--peach);
+  font-size: var(--link-size);
+}
+
+.guide__section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* The Home page's separator: a 2px gold line on the content edges, above each section. */
+.guide__section::before {
+  content: "";
+  align-self: stretch;
+  height: 2px;
+  margin-bottom: 40px;
+  background: var(--gold-light);
+}
+
+.guide__notice {
+  margin-top: 24px;
+}
+
+.guide h3 {
+  color: var(--gold-light);
+  font: 500 var(--link-size)/1.3 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.guide__outcomes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+
+.guide__outcomes li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide__contents {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  font-size: 18px;
+}
+
+.guide__contents > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide__contents ol {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 1.4em;
+  list-style: decimal;
+}
+
+.guide__pages {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.guide__pages li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide__pages img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+}
+
+.guide__pages p {
+  color: var(--peach);
+  font: 500 14px/1.3 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1023px) {
+  .guide__pages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide__contents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .guide {
+    gap: 48px;
+    padding-top: 32px;
+  }
+
+  .guide__back {
+    margin-bottom: -8px;
+  }
+
+  .guide__hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .guide__cover {
+    width: 200px;
+  }
+
+  .guide__outcomes,
+  .guide__contents {
+    grid-template-columns: 1fr;
+  }
+
+  .guide__pages {
+    gap: 16px;
+  }
+
+}
+
+/* The sample pages open full size (main.js); the link itself is the page image. */
+.guide__page-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.guide__page-link:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+.guide-lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100svh;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.guide-lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.guide-lightbox::backdrop {
+  background: rgb(15 23 42 / 0.92);
+}
+
+/* Every image here is an A4 page (width = 0.707 x height): as wide as the
+   screen allows, or as tall, whichever comes first, scaling the cover up too. */
+.guide-lightbox__image {
+  width: min(100%, calc((100svh - 32px) * 0.707));
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+}
+
+.guide-lightbox__close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold-light);
+  border-radius: 50%;
+  background: var(--midnight);
+  color: var(--ivory);
+  font: 400 28px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+/* Screens group the sections from 1200px; below that they are not boxes at all. */
+.guide__screen {
+  display: contents;
+}
+
+/*
+  Desktop and Laptop: three screens, snapping as the Home page does between
+  its states. The html element already snaps (y mandatory) from 1200px; the
+  screens are the guide's snap points. Each starts the main gap below the
+  Header, as on Home, and the last one leaves room for the footer, so the
+  page ends on a full screen and nothing passes under the Header.
+*/
+@media (min-width: 1200px) {
+  .guide {
+    width: min(100%, var(--content-width));
+    padding: 0 var(--gutter);
+    gap: 0;
+  }
+
+  .guide__screen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    min-height: calc(100svh - var(--header-height));
+    padding-block: var(--main-gap) 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-top: var(--header-height);
+  }
+
+  .guide__screen--last {
+    min-height: calc(100svh - var(--header-height) - var(--footer-height));
+  }
+
+  .guide__hero {
+    grid-template-columns: 280px 1fr;
+    gap: 32px 64px;
+  }
+
+  .guide__outcomes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+/* Shorter laptop screens (1366x768): a smaller cover keeps the first screen whole. */
+@media (min-width: 1200px) and (max-height: 820px) {
+  /* The same rule as above, 32px each side of a gold line instead of 64. */
+  .guide__screen {
+    gap: 32px;
+  }
+
+  .guide__section::before {
+    margin-bottom: 8px;
+  }
+
+  .guide__hero {
+    grid-template-columns: 240px 1fr;
+    row-gap: 24px;
+  }
+
+  .guide__intro {
+    gap: 12px;
+  }
+}
+
+/* ==========================================================
    HEADER BACKDROP
    index.html (Tablet and Mobile) and privacy.html
 
@@ -1969,6 +2499,16 @@ a {
   Header goes back to being transparent rather than showing a band stuck at the
   top of the document.
 */
+/*
+  The guide page keeps the band at every width: its screens scroll under the
+  Header, and the band hides the screen above as it goes.
+*/
+@media (min-width: 1200px) {
+  body.guide-body .site-header__bg {
+    display: block;
+  }
+}
+
 :root:not(.js) .site-header__bg {
   display: none;
 }
