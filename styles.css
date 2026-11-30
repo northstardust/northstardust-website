@@ -2060,7 +2060,8 @@ a {
 }
 
 .guide__back {
-  margin-bottom: -40px;
+  grid-column: 1 / -1;
+  margin-bottom: -16px;
   font: 500 var(--link-size)/1.2 var(--font-sans);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2132,8 +2133,19 @@ a {
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  padding-top: 48px;
-  border-top: 1px solid rgb(242 214 138 / 0.35);
+}
+
+/* The Home page's separator: a 2px gold line on the content edges, above each section. */
+.guide__section::before {
+  content: "";
+  align-self: stretch;
+  height: 2px;
+  margin-bottom: 24px;
+  background: var(--gold-light);
+}
+
+.guide__notice {
+  margin-top: 24px;
 }
 
 .guide h3 {
@@ -2221,7 +2233,7 @@ a {
   }
 
   .guide__back {
-    margin-bottom: -24px;
+    margin-bottom: -8px;
   }
 
   .guide__hero {
@@ -2233,10 +2245,6 @@ a {
     width: 200px;
   }
 
-  .guide__section {
-    padding-top: 32px;
-  }
-
   .guide__outcomes,
   .guide__contents {
     grid-template-columns: 1fr;
@@ -2246,6 +2254,40 @@ a {
     gap: 16px;
   }
 
+}
+
+/*
+  Desktop and Laptop: one section per screen, snapping as the Home page does
+  between its states. The html element already snaps (y mandatory) from
+  1200px; these are the guide's snap points. Each screen starts below the
+  Header, its content set at the top as on Home.
+*/
+@media (min-width: 1200px) {
+  .guide {
+    width: min(100%, var(--content-width));
+    padding: 0 var(--gutter);
+    gap: 0;
+  }
+
+  .guide__hero,
+  .guide__section {
+    min-height: calc(100svh - var(--header-height));
+    padding-block: var(--main-gap) 24px;
+    align-content: start;
+    justify-content: flex-start;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-top: var(--header-height);
+  }
+
+  .guide__hero {
+    grid-template-columns: 320px 1fr;
+    gap: 40px 64px;
+  }
+
+  .guide-body .publishing-footer {
+    scroll-snap-align: end;
+  }
 }
 
 /* ==========================================================
