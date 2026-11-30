@@ -2116,10 +2116,16 @@ a {
   font: 400 40px/1 var(--font-brand);
 }
 
+/* The price leads the row of buy buttons. */
 .guide__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 16px;
+}
+
+.guide__actions .guide__price {
+  margin-right: 8px;
 }
 
 .guide__action {
