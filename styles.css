@@ -2261,6 +2261,61 @@ a {
 
 }
 
+/* The sample pages open full size (main.js); the link itself is the page image. */
+.guide__page-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.guide__page-link:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+.guide-lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100svh;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.guide-lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.guide-lightbox::backdrop {
+  background: rgb(15 23 42 / 0.92);
+}
+
+.guide-lightbox__image {
+  max-width: 100%;
+  max-height: calc(100svh - 32px);
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+}
+
+.guide-lightbox__close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold-light);
+  border-radius: 50%;
+  background: var(--midnight);
+  color: var(--ivory);
+  font: 400 28px/1 var(--font-sans);
+  cursor: pointer;
+}
+
 /* Screens group the sections from 1200px; below that they are not boxes at all. */
 .guide__screen {
   display: contents;
@@ -2289,6 +2344,12 @@ a {
     scroll-snap-align: start;
     scroll-snap-stop: always;
     scroll-margin-top: var(--header-height);
+  }
+
+  /* The first screen spreads into its whole height: the guide at the top,
+     what you will learn at the bottom, the space between them. */
+  .guide__screen:first-child {
+    justify-content: space-between;
   }
 
   .guide__screen--last {
