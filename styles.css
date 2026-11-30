@@ -2128,6 +2128,17 @@ a {
   margin-right: 8px;
 }
 
+/* Beside the cover, the row of price and buttons sits on the cover's bottom edge. */
+@media (min-width: 768px) {
+  .guide__intro {
+    align-self: stretch;
+  }
+
+  .guide__actions {
+    margin-top: auto;
+  }
+}
+
 .guide__action {
   height: 44px;
 }
