@@ -2310,10 +2310,10 @@ a {
   background: rgb(15 23 42 / 0.92);
 }
 
+/* Every image here is an A4 page (width = 0.707 x height): as wide as the
+   screen allows, or as tall, whichever comes first, scaling the cover up too. */
 .guide-lightbox__image {
-  max-width: 100%;
-  max-height: calc(100svh - 32px);
-  width: auto;
+  width: min(100%, calc((100svh - 32px) * 0.707));
   height: auto;
   border-radius: 4px;
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
