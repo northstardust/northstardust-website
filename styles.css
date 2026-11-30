@@ -1892,10 +1892,91 @@ a {
    icon, and two actions where TILES has one.
    ========================================================== */
 
+/* One group per kind of work: its small label, then its cards. */
+.publishing-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .publishing-list__group {
-  margin-bottom: -16px;
   color: var(--peach);
   font-size: var(--link-size);
+}
+
+/*
+  Side by side from the Laptop width up, so both works are seen at once and
+  the page does not scroll under the Header. The groups share one row; each
+  card stretches to the taller one, so their edges line up.
+*/
+@media (min-width: 1200px) {
+  /* A tighter vertical rhythm here, so the pair fits a 1440x900 screen. */
+  .publishing-page {
+    padding-block: 24px;
+  }
+
+  .publishing-list {
+    width: min(100%, var(--content-width));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 24px;
+  }
+
+  .publishing-group {
+    gap: 12px;
+  }
+
+  .publishing-list__label {
+    grid-column: 1 / -1;
+  }
+
+  /*
+    In a half-width card the icon column would squeeze the copy into a narrow
+    strip. Here the icon or cover sits beside the label and the name only, and
+    everything below runs the full width of the card.
+  */
+  .publishing-group .product-card {
+    flex: 1;
+    grid-template-columns: 96px 1fr;
+    align-content: start;
+    column-gap: 24px;
+    row-gap: 12px;
+    padding: 24px 32px;
+  }
+
+  .publishing-group .product-card__body {
+    display: contents;
+  }
+
+  .publishing-group .product-card__icon,
+  .publishing-group .product-card__cover-link {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .publishing-group .product-card__kind,
+  .publishing-group .product-card__name {
+    grid-column: 2;
+    align-self: end;
+  }
+
+  .publishing-group .product-card__name {
+    align-self: start;
+  }
+
+  .publishing-group .product-card__tagline,
+  .publishing-group .product-card__text,
+  .publishing-group .product-card__platforms,
+  .publishing-group .product-card__actions,
+  .publishing-group .product-card > .product-card__body > .product-card__action {
+    grid-column: 1 / -1;
+  }
+
+  .publishing-group .product-card__action {
+    justify-self: start;
+    margin-top: 0;
+  }
 }
 
 .product-card__cover-link {
