@@ -1905,8 +1905,11 @@ a {
 */
 @media (min-width: 1200px) {
   /* A tighter vertical rhythm here, so the pair fits a 1440x900 screen. */
+  /* The label starts where Home's first label does: the main gap below the
+     Header, at the top rather than centred. */
   .publishing-page {
-    padding-block: 24px;
+    place-items: start center;
+    padding-block: var(--main-gap) 24px;
   }
 
   /* The same edges as Home: the content width less a gutter each side, so the
