@@ -2145,7 +2145,7 @@ a {
   content: "";
   align-self: stretch;
   height: 2px;
-  margin-bottom: 24px;
+  margin-bottom: 40px;
   background: var(--gold-light);
 }
 
@@ -2338,18 +2338,12 @@ a {
   .guide__screen {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: var(--section-gap);
     min-height: calc(100svh - var(--header-height));
-    padding-block: var(--main-gap) 24px;
+    padding-block: var(--main-gap) 0;
     scroll-snap-align: start;
     scroll-snap-stop: always;
     scroll-margin-top: var(--header-height);
-  }
-
-  /* The first screen spreads into its whole height: the guide at the top,
-     what you will learn at the bottom, the space between them. */
-  .guide__screen:first-child {
-    justify-content: space-between;
   }
 
   .guide__screen--last {
@@ -2369,9 +2363,13 @@ a {
 
 /* Shorter laptop screens (1366x768): a smaller cover keeps the first screen whole. */
 @media (min-width: 1200px) and (max-height: 820px) {
+  /* The same rule as above, 32px each side of a gold line instead of 64. */
   .guide__screen {
-    gap: 24px;
-    padding-bottom: 0;
+    gap: 32px;
+  }
+
+  .guide__section::before {
+    margin-bottom: 8px;
   }
 
   .guide__hero {
