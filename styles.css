@@ -1892,16 +1892,10 @@ a {
    icon, and two actions where TILES has one.
    ========================================================== */
 
-/* One group per kind of work: its small label, then its cards. */
+/* One wrapper per work; side by side, each stretches to the row's height. */
 .publishing-group {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.publishing-list__group {
-  color: var(--peach);
-  font-size: var(--link-size);
 }
 
 /*
@@ -1923,10 +1917,6 @@ a {
     row-gap: 24px;
   }
 
-  .publishing-group {
-    gap: 12px;
-  }
-
   .publishing-list__label {
     grid-column: 1 / -1;
   }
@@ -1939,7 +1929,9 @@ a {
   .publishing-group .product-card {
     flex: 1;
     grid-template-columns: 96px 1fr;
-    align-content: start;
+    /* Five rows of copy, then one that takes the spare height, so every
+       card's action sits at the bottom of the card. */
+    grid-template-rows: repeat(5, auto) 1fr;
     column-gap: 24px;
     row-gap: 12px;
     padding: 24px 32px;
@@ -1976,6 +1968,11 @@ a {
   .publishing-group .product-card__action {
     justify-self: start;
     margin-top: 0;
+  }
+
+  .publishing-group .product-card > .product-card__body > .product-card__action,
+  .publishing-group .product-card__actions {
+    align-self: end;
   }
 }
 
