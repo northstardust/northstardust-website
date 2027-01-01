@@ -526,8 +526,24 @@ exists.
   be a nudge, and it drew the gold focus ring onto one of two choices that are
   meant to be visually equivalent.
 
-The two script origins are allow-listed in the CSP `script-src` and
-`connect-src`. Removing analytics means removing them there too.
+Three pages carry `data-analytics`: `index.html`, `publishing.html` and
+`publishing/navisworks-guide.html`. `privacy.html` and `terms.html` never
+measure. If a page is added to or taken from that list, change the first
+paragraph of "Analytics and session recording" in `privacy.html` with it.
+
+The CSP allow-lists what the two tools need, as their makers publish it
+(checked 1 January 2027):
+
+- Google Analytics 4 without Ads features
+  (developers.google.com/tag-platform/security/guides/csp):
+  `script-src` www.googletagmanager.com; `img-src` www.googletagmanager.com
+  and *.google-analytics.com; `connect-src` www.googletagmanager.com,
+  *.google-analytics.com and *.google.com.
+- Microsoft Clarity (learn.microsoft.com/clarity/setup-and-installation/clarity-csp):
+  www.clarity.ms, *.clarity.ms and c.bing.com, in `script-src`, `img-src`
+  and `connect-src`.
+
+Removing analytics means removing them there too.
 
 ## Deploying — Cloudflare Pages
 
