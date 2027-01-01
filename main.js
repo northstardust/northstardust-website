@@ -1780,8 +1780,8 @@ JavaScript is deliberately limited to behaviour:
     let banner = null;
 
     /*
-      Only Home measures anything - it carries data-analytics. The other pages
-      still run this module, because the Privacy page has to be able to reopen
+      Only pages carrying data-analytics measure: Home, Publishing and the
+      Navisworks guide. Privacy and Terms still run this module, because the Privacy page has to be able to reopen
       the question and every page has to respect a decision already made, but
       they never load a tag and are never asked out of the blue.
     */
